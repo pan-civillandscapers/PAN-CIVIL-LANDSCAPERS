@@ -6,49 +6,81 @@ document.addEventListener('DOMContentLoaded', () => {
   const chatBody = document.getElementById('chat-body');
   const chatForm = document.getElementById('chat-form');
   const sendButton = document.getElementById('chat-send-btn');
-  if (!chatWindow || !chatHeader || !chatInput || !chatBody) return;
 
-  const knowledge = [
-    { words: ['quote', 'price', 'cost', 'estimate'], answer: "You can request a free estimate on our <a href='contact.html'>Get a Quote</a> page." },
-    { words: ['lawn', 'mow', 'cutting', 'maintenance'], answer: 'We offer weekly and bi-weekly lawn maintenance for residential and commercial spaces.' },
-    { words: ['hardscape', 'patio', 'walkway', 'construction'], answer: 'Our hardscape services include custom patios, retaining walls, paths and stone construction.' },
-    { words: ['plant', 'tree', 'garden', 'flowers'], answer: 'We provide seasonal planting and garden care suited to local conditions.' },
-    { words: ['contact', 'phone', 'email', 'reach'], answer: "Visit our <a href='contact.html'>Contact page</a> to reach our team." }
-  ];
+  if (!chatWindow || !chatHeader || !chatInput || !chatBody || !chatForm) return;
 
-  function appendMessage(message, sender, trustedHtml = false) {
+  const messages = [];
+  let sending = false;
+
+  function appendMessage(message, sender) {
     const item = document.createElement('div');
     item.className = 'chat-message ' + sender;
-    if (trustedHtml) item.innerHTML = message;
-    else item.textContent = message;
+    item.textContent = message;
     chatBody.appendChild(item);
     chatBody.scrollTop = chatBody.scrollHeight;
+    return item;
   }
 
-  function reply(message) {
-    const text = message.toLowerCase();
-    const found = knowledge.find(entry => entry.words.some(word => text.includes(word)));
-    const answer = found ? found.answer : "Thanks for your message. Please send your project details through our <a href='contact.html'>Contact page</a>.";
-    window.setTimeout(() => appendMessage(answer, 'bot', true), 350);
-  }
-
-  function sendMessage(message = chatInput.value) {
+  async function sendMessage(message = chatInput.value) {
     const value = String(message || '').trim();
-    if (!value) return;
+    if (!value || sending) return;
+
+    messages.push({ role: 'user', content: value });
     appendMessage(value, 'user');
     chatInput.value = '';
-    reply(value);
+    sending = true;
+    chatInput.disabled = true;
+    if (sendButton) sendButton.disabled = true;
+
+    const pending = appendMessage('Thinking…', 'bot');
+
+    try {
+      const response = await fetch('/api/assistant/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: messages.slice(-10) })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(result.error || 'The assistant could not respond. Please try again.');
+      }
+      if (typeof result.reply !== 'string' || !result.reply.trim()) {
+        throw new Error('The assistant returned an empty response. Please try again.');
+      }
+
+      const reply = result.reply.trim();
+      pending.textContent = reply;
+      messages.push({ role: 'assistant', content: reply });
+      chatBody.scrollTop = chatBody.scrollHeight;
+    } catch (error) {
+      pending.textContent = error.message || 'The assistant is temporarily unavailable. Please try again later.';
+      pending.classList.add('error');
+    } finally {
+      sending = false;
+      chatInput.disabled = false;
+      if (sendButton) sendButton.disabled = false;
+      chatInput.focus();
+    }
   }
 
-  if (chatForm) chatForm.addEventListener('submit', event => {
+  chatForm.addEventListener('submit', event => {
     event.preventDefault();
     sendMessage();
   });
-  if (sendButton && !chatForm) sendButton.addEventListener('click', () => sendMessage());
-  chatHeader.addEventListener('click', () => {
+
+  chatHeader.addEventListener('click', event => {
+    if (closeButton && event.target.closest('#chat-close-btn')) return;
     chatWindow.classList.toggle('minimized');
     if (closeButton) closeButton.textContent = chatWindow.classList.contains('minimized') ? '+' : '×';
   });
-  if (closeButton) closeButton.addEventListener('click', event => event.stopPropagation());
+
+  if (closeButton) {
+    closeButton.addEventListener('click', event => {
+      event.stopPropagation();
+      chatWindow.classList.toggle('minimized');
+      closeButton.textContent = chatWindow.classList.contains('minimized') ? '+' : '×';
+    });
+  }
+
   window.sendQuickReply = sendMessage;
 });
