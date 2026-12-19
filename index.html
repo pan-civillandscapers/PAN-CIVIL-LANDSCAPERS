@@ -49,7 +49,7 @@
   "sameAs": []
 }
 </script>
-</head>
+  <link rel="manifest" href="/manifest.json">\n  <meta name="apple-mobile-web-app-capable" content="yes">\n  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n</head>
 <body>
 <header class="site-header">
  <div class="header-inner">
@@ -124,6 +124,11 @@ if (menuButton && navigation) {
     menuButton.setAttribute("aria-label", "Open navigation");
     menuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
   }));
+}
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(error => console.error("PAN-CIVIL offline setup failed:", error)));
 }
 </script>
 </body>
