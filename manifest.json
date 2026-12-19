@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "PAN-CIVIL LANDSCAPERS",
+  "short_name": "PAN-CIVIL",
+  "description": "Professional landscaping, compound design, paving, irrigation and garden maintenance in Uganda.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#073b25",
+  "icons": [
+    { "src": "/pancivil.png", "sizes": "any", "type": "image/png", "purpose": "any" }
+  ]
+}
