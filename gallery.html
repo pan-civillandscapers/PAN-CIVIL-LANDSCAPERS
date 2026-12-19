@@ -38,6 +38,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Outdoor Compound Gallery | PAN-CIVIL LANDSCAPERS">
 <meta name="twitter:description" content="Explore outdoor compound landscaping inspiration from PAN-CIVIL LANDSCAPERS, including lawns, gardens, paving, pathways and planting in Uganda.">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#073b25">
 </head>
 <body>
 
@@ -182,5 +184,6 @@
 
     <!-- Scripts Integration Link Components -->
     <script src="gallery.js"></script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {})); }</script>
 </body>
 </html>
