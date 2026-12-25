@@ -10,6 +10,11 @@
   "background_color": "#ffffff",
   "theme_color": "#073b25",
   "icons": [
-    { "src": "/pancivil.png", "sizes": "any", "type": "image/png", "purpose": "any" }
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }
