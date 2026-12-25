@@ -1,5 +1,5 @@
-const CACHE_NAME = "pan-civil-static-v1";
-const APP_SHELL = ["/", "/index.html", "/about.html", "/services.html", "/gallery.html", "/contact.html", "/aichatbot.html", "/index.css", "/home.css", "/pancivil.png", "/manifest.json"];
+const CACHE_NAME = "pan-civil-static-v2";
+const APP_SHELL = ["/", "/index.html", "/about.html", "/services.html", "/gallery.html", "/contact.html", "/aichatbot.html", "/index.css", "/home.css", "/pancivil.png", "/manifest.json", "/app-icon.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
