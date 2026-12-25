@@ -58,7 +58,7 @@
   <a class="brand" href="index.html" aria-label="PAN-CIVIL Landscapers home"><img src="pancivil.png" alt="PAN-CIVIL Landscapers logo"><span><strong>PAN-CIVIL</strong><small>LANDSCAPERS</small></span></a>
   <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
   <nav class="nav-menu" aria-label="Main navigation">
-   <a class="active" href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="gallery.html">Projects</a><a href="#testimonials">Why PAN-CIVIL</a><a href="aichatbot.html">AI Assistant</a><a href="contact.html">Contact</a><a class="nav-quote" href="contact.html">Get a Quote <i class="fa-solid fa-arrow-right"></i></a>
+   <a class="active" href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="gallery.html">Projects</a><a href="#testimonials">Why PAN-CIVIL</a><a href="aichatbot.html">AI Assistant</a><a href="contact.html">Contact</a><button id="install-app-button" type="button" aria-label="Install PAN-CIVIL app" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border:0;border-radius:8px;background:#d8a83e;color:#10271b;font:700 14px inherit;cursor:pointer;min-height:44px"><i class="fa-solid fa-download" aria-hidden="true"></i> Install App</button><a class="nav-quote" href="contact.html">Get a Quote <i class="fa-solid fa-arrow-right"></i></a>
   </nav>
  </div>
 </header>
@@ -132,6 +132,31 @@ if (menuButton && navigation) {
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(error => console.error("PAN-CIVIL offline setup failed:", error)));
 }
+</script>
+<script>
+let deferredInstallPrompt = null;
+const installButton = document.getElementById("install-app-button");
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+});
+if (installButton) {
+  installButton.addEventListener("click", async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      return;
+    }
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    alert(isIOS
+      ? "To install PAN-CIVIL: tap the Share button in Safari, then choose Add to Home Screen."
+      : "To install PAN-CIVIL: open your browser menu (⋮) and choose Install app or Add to Home screen.");
+  });
+}
+window.addEventListener("appinstalled", () => {
+  if (installButton) installButton.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> App Installed';
+});
 </script>
 </body>
 </html>
