@@ -39,9 +39,9 @@ document.addEventListener('DOMContentLoaded', () => {
     sendButton.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i>';
 
     try {
-      const response = await fetch('/api/assistant/chat', {
+      const response = await fetch('https://pan-civil-landscapers.vercel.app/api/assistant/chat', {
         method: 'POST',
-        credentials: 'same-origin',
+        
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: history.slice(-10) })
       });
