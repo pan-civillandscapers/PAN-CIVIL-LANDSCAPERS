@@ -1,5 +1,5 @@
 const CACHE_NAME = "pan-civil-public-v1";
-const APP_SHELL = ["/", "/index.html", "/about.html", "/services.html", "/gallery.html", "/contact.html", "/aichatbot.html", "/index.css", "/home.css", "/chat.css", "/chat.js", "/pancivil.png", "/manifest.json", "/app-icon.svg"];
+const APP_SHELL = ["/", "/index.html", "/about.html", "/services.html", "/gallery.html", "/contact.html", "/aichatbot.html", "/index.css", "/home.css", "/chat.css", "/chat.js", "/pancivil.png", "/manifest.json", "/app-icon.svg", "/install-app.js", "/about.css", "/about.js", "/services.css", "/services.js", "/gallery.css", "/gallery.js", "/contact.css", "/contact.js", "/aichatbot.css", "/aichatbot.js"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
