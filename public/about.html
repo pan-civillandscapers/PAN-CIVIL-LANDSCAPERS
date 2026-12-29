@@ -31,7 +31,7 @@
 </style>
   <link rel="manifest" href="/manifest.json">
 </head><body><div class="pan-civil-sticky-shell">
-<header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><img src="pancivil.png" alt="PAN-CIVIL Landscapers logo"><span><strong>PAN-CIVIL</strong><small>LANDSCAPERS</small></span></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button><nav class="nav-menu" aria-label="Main navigation"><a href="index.html">Home</a><a class="active" href="about.html">About</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav></div></header>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><img src="pancivil.png" alt="PAN-CIVIL Landscapers logo"><span><strong>PAN-CIVIL</strong><small>LANDSCAPERS</small></span></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button><nav class="nav-menu" aria-label="Main navigation"><a href="index.html">Home</a><a class="active" href="about.html">About</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a><button id="install-app-button" type="button" aria-label="Install PAN-CIVIL app" style="border:0;border-radius:30px;padding:11px 15px;background:#c4e66b;color:#173b2b;font:700 13px Manrope,sans-serif;cursor:pointer">Install App</button></nav></div></header>
 <div class="pan-civil-marquee" role="region" aria-label="PAN-CIVIL service announcements">
   <span class="pan-civil-marquee__tag"><i class="pan-civil-marquee__dot" aria-hidden="true"></i> Outdoor living, elevated</span>
   <div class="pan-civil-marquee__viewport" aria-label="Landscape design, lawn care, planting, irrigation, hardscaping and free site assessments">
@@ -46,4 +46,15 @@
 
 
 <div class="site-last-updated" style="max-width:1184px;margin:0 auto;padding:12px 20px 8px;color:#91a394;font-size:11px;text-align:center">Last updated: 29 December 2026</div></footer><script src="about.js"></script><script src="chat.js"></script>  <script src="install-app.js" defer></script>
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(error=>console.error("PAN-CIVIL offline setup failed",error)));}
+let panCivilInstallPrompt=null;
+const panCivilInstallButton=document.getElementById("install-app-button");
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();panCivilInstallPrompt=event;});
+if(panCivilInstallButton)panCivilInstallButton.addEventListener("click",async()=>{
+ if(panCivilInstallPrompt){panCivilInstallPrompt.prompt();await panCivilInstallPrompt.userChoice;panCivilInstallPrompt=null;return;}
+ alert(/iphone|ipad|ipod/i.test(navigator.userAgent)?"To install PAN-CIVIL, tap Share in Safari, then Add to Home Screen.":"Open your browser menu (⋮) and choose Install app or Add to Home screen.");
+});
+window.addEventListener("appinstalled",()=>{if(panCivilInstallButton)panCivilInstallButton.textContent="App Installed";});
+</script>
 </body></html>
