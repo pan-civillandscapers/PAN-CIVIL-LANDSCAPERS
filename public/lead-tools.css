@@ -14,9 +14,3 @@
 .pan-civil-lead-form button{min-height:49px;border:0;border-radius:9px;background:#173b2b;color:#fff;font:800 13px Manrope,Arial,sans-serif;cursor:pointer}
 .pan-civil-lead-form button:hover{background:#2e6544}
 .pan-civil-lead-note{font-size:11px!important;color:#718174!important}
-.pan-civil-partner-band{padding:42px 20px;background:#173b2b;color:#f4fff5}
-.pan-civil-partner-inner{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.pan-civil-partner-inner h2{font:800 clamp(24px,3vw,36px)/1.15 Manrope,Arial,sans-serif;margin:8px 0}
-.pan-civil-partner-inner p{color:#c9d9cc;max-width:650px;line-height:1.65}
-.pan-civil-partner-inner a{flex:0 0 auto;padding:14px 19px;border-radius:999px;background:#c4e66b;color:#173b2b;text-decoration:none;font:800 13px Manrope,Arial,sans-serif}
-@media(max-width:760px){.pan-civil-lead-inner{grid-template-columns:1fr}.pan-civil-partner-inner{align-items:flex-start;flex-direction:column}.pan-civil-wa{right:12px;bottom:12px;padding:12px 14px}.pan-civil-wa span{font-size:12px}}
