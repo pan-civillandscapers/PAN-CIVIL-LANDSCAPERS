@@ -1,4 +1,4 @@
-const CACHE_NAME = "pan-civil-public-v3";
+const CACHE_NAME = "pan-civil-public-v4";
 const APP_SHELL = [
   "/", "/index.html", "/about.html", "/services.html", "/gallery.html", "/contact.html", "/aichatbot.html",
   "/index.css", "/home.css", "/about.css", "/services.css", "/gallery.css", "/contact.css", "/aichatbot.css", "/chat.css",
