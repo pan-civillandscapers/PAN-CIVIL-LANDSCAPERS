@@ -42,7 +42,7 @@
 </style>
   <link rel="manifest" href="/manifest.json">
 <link rel="icon" type="image/svg+xml" href="/app-icon.svg">
-</head>
+<link rel="stylesheet" href="lead-tools.css">\n</head>
 <body>
   <div class="pan-civil-sticky-shell">
 <header class="main-header">
@@ -55,7 +55,7 @@
         <a href="gallery.html" class="nav-btn">Gallery</a>
         <a href="contact.html" class="nav-btn">Contact</a>
         
-      <button id="install-app-button" type="button" aria-label="Install PAN-CIVIL app" style="border:0;border-radius:30px;padding:11px 15px;background:#c4e66b;color:#173b2b;font:700 13px Manrope,sans-serif;cursor:pointer">Install App</button></nav>
+      <button id="install-app-button" type="button" aria-label="Install PAN-CIVIL app" style="border:0;border-radius:30px;padding:11px 15px;background:#c4e66b;color:#173b2b;font:700 13px Manrope,sans-serif;cursor:pointer">Install App</button><a href="partnerships.html">Partnerships</a></nav>
     </div>
   </header>
 <div class="pan-civil-marquee" role="region" aria-label="PAN-CIVIL service announcements">
@@ -121,5 +121,5 @@ if(panCivilInstallButton)panCivilInstallButton.addEventListener("click",async()=
 });
 window.addEventListener("appinstalled",()=>{if(panCivilInstallButton)panCivilInstallButton.textContent="App Installed";});
 </script>
-</body>
+<script src="lead-tools.js" defer></script>\n</body>
 </html>
