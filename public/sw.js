@@ -1,6 +1,6 @@
 const CACHE_NAME = "pan-civil-public-v3";
 const APP_SHELL = [
-  "/", "/index.html", "/about.html", "/services.html", "/gallery.html", "/contact.html", "/aichatbot.html", "/partnerships.html",
+  "/", "/index.html", "/about.html", "/services.html", "/gallery.html", "/contact.html", "/aichatbot.html",
   "/index.css", "/home.css", "/about.css", "/services.css", "/gallery.css", "/contact.css", "/aichatbot.css", "/chat.css",
   "/lead-tools.css", "/lead-tools.js", "/index.js", "/about.js", "/services.js", "/gallery.js", "/contact.js", "/aichatbot.js", "/chat.js",
   "/pancivil.png", "/manifest.json", "/app-icon.svg"
